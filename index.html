@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>La torre</title>
+
+    <!-- Favicon-->
+    <link rel="icon" type="image/x-icon" href="assets/img/favicon.png" />
+    <!-- Font Awesome icons (free version)-->
+    <script src="https://use.fontawesome.com/releases/v6.1.0/js/all.js" crossorigin="anonymous"></script>
+    <!-- Google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet" type="text/css" />
+    <link href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic" rel="stylesheet" type="text/css" />
+
+
+</head>
+<body> 
+    <header class="encabezado">
+        <nav class="barra-menu">
+            <div class="contenedor-menu">
+                
+                <a href="#" class="logo">
+                    <img src="assets/img/logoTorre.svg" alt="La torre">
+                </a>
+
+                <button class="boton-menu" id="menuBtn">
+                   ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#categorias">Categorias</a></li>
+                    <li><a href="#favoritos">Ofertas</a></li>
+                    <li><a href="#marcas">Marcas Gold</a></li>
+                    <li><a href="#sobreMi">Productos</a></li>
+                    <li><a href="#contacto">Esential Everyday</a></li>
+                    <li>
+                        <a href=""><i class='fas fa-shopping-cart'></i></a>
+                    </li>
+                </ul>
+
+                <div class="contenedor-busqueda">
+                    <input type="text" placeholder="Buscar...">
+                    <button><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <section id="galeria">
+        <div class="contenedor-galeria">
+            <figure class="item-galeria">
+                <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/6f8eb646-03f8-433e-807a-7a4cc9aeaeda___ea3a7f7de4e8161738a1d74427b51f7a.jpg" alt="Imagen 1">
+                <figcaption>Descripción Ejemplo 1 (opcional)</figcaption>
+            </figure>
+            <figure class="item-galeria">
+                <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/bbc22cf6-f439-4841-8571-e9552513e6f4___707989bf895f6a65f48f8c8d0f80fd5e.jpg" alt="Imagen 2">
+                <figcaption>Descripción Ejemplo 2 (opcional)</figcaption>
+            </figure>
+            <figure class="item-galeria">
+                <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/81d0d38f-6188-4011-be01-d5a5e0a73d89___4cfa75b97a877b6add699787912b0e1d.gif" alt="Imagen 3">
+                <figcaption>Descripción Ejemplo 3 (opcional)</figcaption>
+            </figure>
+            <figure class="item-galeria">
+                <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/051c1a38-9057-4c15-aabe-0ceb69344824___8fecce96ab7b93603e0ab0fec7b05cf5.jpg" alt="Imagen 1">
+                <figcaption>Descripción Ejemplo 4 (opcional)</figcaption>
+            </figure>
+            <!-- .. otras imágenes .. -->
+        </div>
+        <nav class="navegacion-galeria">
+            <button class="boton-galeria boton-anterior">Anterior</button>
+                   <div class="indicadores-galeria" id="indicadores"></div>
+            <button class="boton-galeria boton-siguiente">Siguiente</button>
+        </nav>
+
+ 
+    </section>
+    
+    <section class="info" id="categorias">
+        <h2>Categorias</h2>
+        <div class="contenedor-categorias">
+
+            <figure class="tarjeta-categoria" onclick="window.location.href='./pages/marca.html';">
+                <img class="img-categoria" src="assets/img/categorias/abarrotes.webp" alt="Abarrotes" />
+                <p>Abarrotes</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/bebes.jpg" alt="Atletismo" />
+                <p>Bebés</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/bebidas.jpg" alt="Atletismo" />
+                <p>Bebidas</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/belleza.webp" alt="Atletismo" />
+                <p>Belleza</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/carnes.jpg" alt="Atletismo" />
+                <p>Carnes</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/congelados.jpg" alt="Atletismo" />
+                <p>Congelados</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/embutidos.webp" alt="Atletismo" />
+                <p>Embutidos</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/lacteos.jpg" alt="Atletismo" />
+                <p>Lácteos</p>
+            </figure>
+
+            <figure class="tarjeta-categoria">
+                <img class="img-categoria" src="assets/img/categorias/limpieza.webp" alt="Atletismo" />
+                <p>Limpieza</p>
+            </figure>
+        </div>
+
+        <nav class="navegacion-categoria">
+            <button class="boton-categoria categoria-anterior">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="boton-categoria categoria-siguiente">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </nav>
+
+    </section>
+
+    <section class="tarjetas" id="favoritos">
+        <h1 class="titulo">Pasatiempos</h1>
+
+        <div class="divider-custom divider-light">
+            <div class="divider-custom-line"></div>
+            <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+            <div class="divider-custom-line"></div>
+        </div>
+
+        <div class="contenedor-tarjetas">
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Atletismo.png" alt="Atletismo" />
+            </div>
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Comic.png" alt="Comic" />
+            </div>
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Libros.png" alt="Libros" />
+            </div>
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Luna.png" alt="Luna" />
+            </div>
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Musica.png" alt="Musica" />
+            </div>
+
+            <div class="tarjeta">
+                <img class="img-producto" src="assets/img/portfolio/Peliculas.png" alt="Peliculas" />  
+            </div>
+        </div>
+
+    </section>
+
+    <section class="sobre-mi" id="sobreMi">
+        <h1 class="titulo">Sobre mi</h1>
+
+        <div class="divider-custom divider-light">
+            <div class="divider-custom-line"></div>
+            <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+            <div class="divider-custom-line"></div>
+        </div>
+
+        <div class="dos-columnas">
+            <p class="columna">Durante los 16 curse bachillerato, ingresando a la universidad con 18 años. Actualmente he aprobado 15 cursos, entre estos Fundamentos de Construcción de Software, Matemáticas, Lógica de la Programación, Introducción a UML, Bases de Datos, Inglés, Programación Orientada a Objetos, Análisis de Requisitos del Sistema y Programación Avanzada.</p>
+            <p class="columna">Estoy por culminar este técnico y pienso continuar mis estudios en un área distinta, debido a que mis metas ahora son diferentes, de igual forma considero que lo aprendido durante estos 2 años me serán de gran ayuda en todo lo que decida realizar. </p>
+        </div>
+
+    </section>
+
+    <section class="contacto" id="contacto">
+        <h1 class="titulo">Contacto</h1>
+
+        <div class="divider-custom divider-light">
+            <div class="divider-custom-line"></div>
+            <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+            <div class="divider-custom-line"></div>
+        </div>
+
+        <div class="contenedor-formulario">
+
+            <form id="formulario" action="/enviar-datos" method="post">
+
+                <label class="etiqueta" for="nombre">Nombre</label>
+                <input type="text" id="nombre" name="nombre" required>
+           
+                <label class="etiqueta" for="correo">Correo</label>
+                <input type="email" id="correo" name="correo" required>
+            
+                <label class="etiqueta" for="tel">Número de Teléfono</label>
+                <input type="tel" id="tel" name="tel" required>
+
+                <label class="etiqueta" for="mensaje">Mensaje</label>
+                <textarea name="mensaje" id="mensaje" cols="30" rows="10"></textarea>
+                 
+                
+                <button type="submit">Enviar</button>
+                <a href="mailto:ceduelvalleant@gmail.com" id="envioCorreo"></a>
+            </form>
+
+        </div>
+        
+    </section>
+
+    <footer class="contenedor-footer">
+        <div class="tres-columnas">
+            <div class="columna-ubicacion">
+                <h1>Ubicación</h4>
+                <p>Sacatepéquez, Guatemala</p>
+                <div class="mapa">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.9193446253375!2d-90.74237480000004!3d14.546604799999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85890e1735097955%3A0x95d3d150cd23eeb8!2sCentro%20Educativo%20El%20Valle!5e0!3m2!1ses!2sgt!4v1779045412795!5m2!1ses!2sgt" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+
+            <div class="columna-otros">
+
+                <div class="filas-footer">
+                    <h3>Centro Educativo El Valle</h3>
+                    <h3 >Redes Sociales</h3>
+                    <div class="contenedor-sociales">
+                        <a href="https://facebook.com" target="_blank" class="icono-social facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://linkedin.com" target="_blank" class="icono-social linkedin" >
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+
+    <div id="modoTarjeta" class="modo">
+        <div class="contenido-tarjeta">
+            <button class="cerrar-modo" id="cerrarModo">&times;</button>
+            <img id="modoImg" src="" alt="Pasatiempo">
+            <h2 id="modoTitulo"></h2>
+            <div class="divider-custom divider-light">
+                <div class="divider-custom-line"></div>
+                <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+                <div class="divider-custom-line"></div>
+            </div>
+            <p id="modoDescripcion"></p>
+        </div>
+    </div>
+    
+
+    <script src="js/scripts.js"></script>
+
+</body>
+</html>
