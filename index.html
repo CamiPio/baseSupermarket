@@ -34,38 +34,40 @@
                     <li><a href="#categorias">Categorias</a></li>
                     <li><a href="#favoritos">Ofertas</a></li>
                     <li><a href="#marcas">Marcas Gold</a></li>
-                    <li><a href="#sobreMi">Productos</a></li>
+                    <li><a href="#productos">Productos</a></li>
                     <li><a href="#contacto">Esential Everyday</a></li>
                     <li>
                         <a href=""><i class='fas fa-shopping-cart'></i></a>
                     </li>
                 </ul>
 
+                <!-- Barra de busqueda -->
                 <div class="contenedor-busqueda">
                     <input type="text" placeholder="Buscar...">
-                    <button><i class="fas fa-search"></i></button>
+                    <button id="buscarBtn"><i class="fas fa-search"></i></button>
                 </div>
             </div>
         </nav>
     </header>
 
+    <!-- Galeria de imágenes -->
     <section id="galeria">
         <div class="contenedor-galeria">
             <figure class="item-galeria">
                 <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/6f8eb646-03f8-433e-807a-7a4cc9aeaeda___ea3a7f7de4e8161738a1d74427b51f7a.jpg" alt="Imagen 1">
-                <figcaption>Descripción Ejemplo 1 (opcional)</figcaption>
+                <figcaption></figcaption>
             </figure>
             <figure class="item-galeria">
                 <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/bbc22cf6-f439-4841-8571-e9552513e6f4___707989bf895f6a65f48f8c8d0f80fd5e.jpg" alt="Imagen 2">
-                <figcaption>Descripción Ejemplo 2 (opcional)</figcaption>
+                <figcaption></figcaption>
             </figure>
             <figure class="item-galeria">
                 <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/81d0d38f-6188-4011-be01-d5a5e0a73d89___4cfa75b97a877b6add699787912b0e1d.gif" alt="Imagen 3">
-                <figcaption>Descripción Ejemplo 3 (opcional)</figcaption>
+                <figcaption></figcaption>
             </figure>
             <figure class="item-galeria">
                 <img src="https://latorremx.vtexassets.com/assets/vtex.file-manager-graphql/images/051c1a38-9057-4c15-aabe-0ceb69344824___8fecce96ab7b93603e0ab0fec7b05cf5.jpg" alt="Imagen 1">
-                <figcaption>Descripción Ejemplo 4 (opcional)</figcaption>
+                <figcaption></figcaption>
             </figure>
             <!-- .. otras imágenes .. -->
         </div>
@@ -78,8 +80,9 @@
  
     </section>
     
+    <!-- Sección categorias -->
     <section class="info" id="categorias">
-        <h2>Categorias</h2>
+        <h1>Categorias</h2>
         <div class="contenedor-categorias">
 
             <figure class="tarjeta-categoria" onclick="window.location.href='./pages/marca.html';">
@@ -139,43 +142,24 @@
 
     </section>
 
-    <section class="tarjetas" id="favoritos">
-        <h1 class="titulo">Pasatiempos</h1>
-
-        <div class="divider-custom divider-light">
-            <div class="divider-custom-line"></div>
-            <div class="divider-custom-icon"><i class="fas fa-star"></i></div>
-            <div class="divider-custom-line"></div>
+    <!-- Modificación a la seccion de productos, anteriormente pasatiempos -->
+    <section class="productos" id="productos">
+        <h1>Nuestros Productos</h1>
+        
+        <div class="contenedor-busqueda">
+            <input type="text" id="inputBusqueda" placeholder="Buscar productos...">
+            <button id="btnBuscar">Buscar</button>
         </div>
 
-        <div class="contenedor-tarjetas">
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Atletismo.png" alt="Atletismo" />
-            </div>
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Comic.png" alt="Comic" />
-            </div>
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Libros.png" alt="Libros" />
-            </div>
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Luna.png" alt="Luna" />
-            </div>
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Musica.png" alt="Musica" />
-            </div>
-
-            <div class="tarjeta">
-                <img class="img-producto" src="assets/img/portfolio/Peliculas.png" alt="Peliculas" />  
-            </div>
+        <div class="contenedor-tarjetas" id="contenedor-productos">
+            <!-- Insertar tarjetas -->
         </div>
 
+        <div class="paginacion" id="paginacion-numeros">
+            <!-- Botones para cambiar entre páginas -->
+        </div>
     </section>
+
 
     <section class="sobre-mi" id="sobreMi">
         <h1 class="titulo">Sobre mi</h1>

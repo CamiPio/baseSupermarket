@@ -295,7 +295,7 @@ nav {
     display: flex;
     justify-content: space-between;
     top: 50%; /* Centrado vertical */
-    transform: translateY(-50%);
+    transform: translateY(-10%);
     z-index: 10;
     pointer-events: none; /* Permite hacer clic a través de la barra si es necesario */
 }
@@ -312,41 +312,60 @@ nav {
 }
 
 
-/* Productos */
-.contenedor-tarjetas{
-    width: 80%;
-    max-width: 1200px;
-    margin: 20px auto 0;
+/* Productos, estilos de tarjetas modificados*/
+.contenedor-tarjetas {
     display: grid;
-    grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); /* Columnas en automatico */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     gap: 20px;
-    padding: 0 20px;
-    min-height: 100vh;
+    width: 90%;
+    margin: 20px auto;
 }
 
-.tarjeta{
-    padding: 20px;
-    border-radius: 15px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    box-sizing: border-box;
-}
-
-.tarjeta:hover {
-    background-color: var(--bs-blue);
-    transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(111, 66, 193, 0.4);
+.tarjeta {
+    border: 1px solid #ddd;
+    /* box-shadow: 0 2px 10px var(--bs-gray); */ /* opcional */
+    padding: 15px;
+    text-align: center;
+    border-radius: 8px;
+    background: white;
 }
 
 .tarjeta img{
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-    border-radius: 8px;
+    width: 90%;
 }
+
+.btn-comprar{
+    color: black;
+    background-color: transparent;
+    border: 1px solid var(--bs-orange);
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-accion{
+    color: black;
+    background-color: transparent;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+
+.paginacion { display: flex; gap: 10px; justify-content: center; margin: 30px; }
+
+.paginacion button {
+    padding: 10px 15px;
+    cursor: pointer;
+    background: var(--bs-blue);
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.paginacion button.btn-activo { background: var(--bs-orange); }
+
 
 
 .sobre-mi{

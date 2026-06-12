@@ -69,6 +69,11 @@ function moverAImagen(index) {
     actualizarIndicadores();
 }
 
+//Auto-play para el cambia de imagen cada 4 segundos
+setInterval(() => {
+    navegadorGaleria(1);
+}, 4000);
+
 
 //Slider Categorias
 let posicionActualCategoria = 0;
@@ -95,6 +100,101 @@ function navegadorCategoria(direction) {
     const anchoTarjeta = tarjetas[0].offsetWidth + 20; // 20 es el gap
     contenedor.style.transform = `translateX(-${posicionActualCategoria * anchoTarjeta}px)`;
 }
+
+
+// Base de datos para mostrar los productos
+const productosDB= [
+    { id: 1, nombre: "Arroz Blanco", img: "assets/img/categorias/abarrotes.webp", precio: "7" },
+    { id: 2, nombre: "Frijol Negro", img: "assets/img/categorias/abarrotes.webp", precio: "8" },
+    { id: 3, nombre: "Azúcar Refinada", img: "assets/img/categorias/abarrotes.webp", precio: "6" },
+    { id: 4, nombre: "Aceite Vegetal", img: "assets/img/categorias/abarrotes.webp", precio: "15" },
+    { id: 5, nombre: "Leche Entera", img: "assets/img/categorias/abarrotes.webp", precio: "12" },
+    { id: 6, nombre: "Café Molido", img: "assets/img/categorias/abarrotes.webp", precio: "25" },
+    { id: 7, nombre: "Pasta de Tomate", img: "assets/img/categorias/abarrotes.webp", precio: "5" },
+    { id: 8, nombre: "Sal de Mesa", img: "assets/img/categorias/abarrotes.webp", precio: "3" },
+    { id: 9, nombre: "Harina de Trigo", img: "assets/img/categorias/abarrotes.webp", precio: "9" },
+    { id: 10, nombre: "Avena Instantánea", img: "assets/img/categorias/abarrotes.webp", precio: "11" },
+    { id: 11, nombre: "Jabón de Baño", img: "assets/img/categorias/abarrotes.webp", precio: "4" },
+    { id: 12, nombre: "Champú", img: "assets/img/categorias/abarrotes.webp", precio: "22" },
+    { id: 13, nombre: "Pasta Dental", img: "assets/img/categorias/abarrotes.webp", precio: "14" },
+    { id: 14, nombre: "Detergente en Polvo", img: "assets/img/categorias/abarrotes.webp", precio: "18" },
+    { id: 15, nombre: "Suavizante de Telas", img: "assets/img/categorias/abarrotes.webp", precio: "20" },
+    { id: 16, nombre: "Papel Higiénico", img: "assets/img/categorias/abarrotes.webp", precio: "30" },
+    { id: 17, nombre: "Cereal de Maíz", img: "assets/img/categorias/abarrotes.webp", precio: "28" },
+    { id: 18, nombre: "Mantequilla", img: "assets/img/categorias/abarrotes.webp", precio: "13" },
+    { id: 19, nombre: "Queso Fresco", img: "assets/img/categorias/abarrotes.webp", precio: "25" },
+    { id: 20, nombre: "Yogur Natural", img: "assets/img/categorias/abarrotes.webp", precio: "10" },
+    { id: 21, nombre: "Salsa de Soya", img: "assets/img/categorias/abarrotes.webp", precio: "12" },
+    { id: 22, nombre: "Mayonesa", img: "assets/img/categorias/abarrotes.webp", precio: "16" },
+    { id: 23, nombre: "Mostaza", img: "assets/img/categorias/abarrotes.webp", precio: "8" },
+    { id: 24, nombre: "Vinagre Blanco", img: "assets/img/categorias/abarrotes.webp", precio: "6" },
+    { id: 25, nombre: "Atún en Agua", img: "assets/img/categorias/abarrotes.webp", precio: "11" },
+    { id: 26, nombre: "Sardinas", img: "assets/img/categorias/abarrotes.webp", precio: "9" },
+    { id: 27, nombre: "Galletas Saladas", img: "assets/img/categorias/abarrotes.webp", precio: "7" },
+    { id: 28, nombre: "Pan Blanco", img: "assets/img/categorias/abarrotes.webp", precio: "12" },
+    { id: 29, nombre: "Mermelada de Fresa", img: "assets/img/categorias/abarrotes.webp", precio: "15" },
+    { id: 30, nombre: "Cacao en Polvo", img: "assets/img/categorias/abarrotes.webp", precio: "20" },
+    // ... agrega todos los productos que quieras
+];
+
+const ITEMS_POR_PAGINA = 24;
+let paginaActual = 1;
+let productosFiltrados = [...productosDB];
+
+const contenedor = document.getElementById('contenedor-productos');
+const input = document.getElementById('inputBusqueda');
+
+function renderizarProductos(pagina) {
+    contenedor.innerHTML = "";
+    const inicio = (pagina - 1) * ITEMS_POR_PAGINA;
+    const fin = inicio + ITEMS_POR_PAGINA;
+    const productosPagina = productosFiltrados.slice(inicio, fin);
+
+    if (productosPagina.length === 0) {
+        contenedor.innerHTML = "<p>No existen productos que coincidan con la búsqueda.</p>";
+        return;
+    }
+
+    productosPagina.forEach(p => {
+        contenedor.innerHTML += `
+            <div class="tarjeta">
+                <h3>${p.nombre}</h3>
+                <img src=${p.img}>
+                <p>Q. ${p.precio}</p>
+                <div class="botones-accion">
+                    <button class="btn-accion"><i class='fas fa-cart-plus'></i></button>
+                    <button class="btn-accion"><i class='far fa-heart'></i></button>
+                    <button class="btn-comprar">Comprar</button>
+                </div>
+            </div>
+        `;
+    });
+    renderizarBotones();
+}
+
+function renderizarBotones() {
+    const paginacion = document.getElementById('paginacion-numeros');
+    paginacion.innerHTML = "";
+    const totalPaginas = Math.ceil(productosFiltrados.length / ITEMS_POR_PAGINA);
+
+    for (let i = 1; i <= totalPaginas; i++) {
+        const btn = document.createElement('button');
+        btn.innerText = i;
+        if (i === paginaActual) btn.className = 'btn-activo';
+        btn.onclick = () => { paginaActual = i; renderizarProductos(i); };
+        paginacion.appendChild(btn);
+    }
+}
+
+document.getElementById('btnBuscar').addEventListener('click', () => {
+    const termino = input.value.toLowerCase();
+    productosFiltrados = productosDB.filter(p => p.nombre.toLowerCase().includes(termino));
+    paginaActual = 1;
+    renderizarProductos(1);
+});
+
+renderizarProductos(1);
+
 
 document.querySelector('.categoria-anterior').addEventListener('click', () => navegadorCategoria(-1));
 document.querySelector('.categoria-siguiente').addEventListener('click', () => navegadorCategoria(1));
