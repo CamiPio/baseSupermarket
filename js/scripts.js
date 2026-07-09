@@ -81,12 +81,12 @@ if (contenedorGaleria){
 
 //Slider Categorias
 //Se cambio el nombre del contenedor para no tener un choco con el resto de contenedores
-const contenedor = document.querySelector('.contenedor-categorias');
+const contenedorCategorias = document.querySelector('.contenedor-categorias');
 const btnAnterior = document.querySelector('.categoria-anterior');
 const btnSiguiente = document.querySelector('.categoria-siguiente');
 
 //Nos aseguramos que el contenedor mas los botones esten presentes
-if (contenedor && btnAnterior && btnSiguiente){
+if (contenedorCategorias && btnAnterior && btnSiguiente){
 
     let posicionActualCategoria = 0;
 
@@ -109,7 +109,7 @@ if (contenedor && btnAnterior && btnSiguiente){
 
         // Calculamos el desplazamiento basado en el ancho de una tarjeta
         const anchoTarjeta = tarjetasCategoria[0].offsetWidth + 20; // 20 es el gap
-        contenedor.style.transform = `translateX(-${posicionActualCategoria * anchoTarjeta}px)`;
+        contenedorCategorias.style.transform = `translateX(-${posicionActualCategoria * anchoTarjeta}px)`;
     }
 
     //Hacemos uso de las variables de los botones declaradas al incio 
@@ -120,6 +120,7 @@ if (contenedor && btnAnterior && btnSiguiente){
 
 
 // Base de datos para mostrar los productos
+//Se agrego el parametro categoria 
 const productosDB= [
     { id: 1, nombre: "Arroz Blanco", categoria: "abarrotes", img: "assets/img/categorias/abarrotes.webp", precio: "7" },
     { id: 2, nombre: "Frijol Negro", categoria: "abarrotes", img: "assets/img/categorias/abarrotes.webp", precio: "8" },
@@ -160,14 +161,13 @@ let paginaActual = 1;
 let productosFiltrados = [...productosDB];
 
 //De nuevo se ejecuta solo si existe el contenedor de productos
-//cambiar la variable contenedor a contenedorProductos para que no haya error al ejecutar otros
-const contenedor = document.getElementById('contenedor-productos');
+const contenedorProductos = document.getElementById('contenedor-productos');
 const input = document.getElementById('inputBusqueda');
 
-if (contenedor){
+if (contenedorProductos){
     // crear tarjetas de productos
     function renderizarProductos(pagina) {
-        contenedor.innerHTML = "";
+        contenedorProductos.innerHTML = "";
         const inicio = (pagina - 1) * ITEMS_POR_PAGINA;
         const fin = inicio + ITEMS_POR_PAGINA;
         const productosPagina = productosFiltrados.slice(inicio, fin);
@@ -178,7 +178,7 @@ if (contenedor){
         }
 
         productosPagina.forEach(p => {
-            contenedor.innerHTML += `
+            contenedorProductos.innerHTML += `
                 <div class="tarjeta">
                     <h3>${p.nombre}</h3>
                     <img src=${p.img}>
@@ -221,6 +221,23 @@ if (contenedor){
     renderizarProductos(1);
 }
 
+
+// Tarjeta modal para el contacto
+const modal = document.getElementById("modalContacto");
+const btnCerrar = document.querySelector(".cerrar-modal");
+
+const iconosContacto = document.querySelectorAll(".icono-social"); 
+
+iconosContacto.forEach(icono => {
+    icono.addEventListener("click", (e) => {
+        // Solo abrir si es el icono de correo/contacto
+        modal.style.display = "block";
+    });
+});
+
+btnCerrar.onclick = () => modal.style.display = "none";
+window.onclick = (event) => { if (event.target == modal) modal.style.display = "none"; }
+
 //Envio del formulario, push correo electrónico
 const $form = document.querySelector("#formulario")
 if ($form){
@@ -240,3 +257,26 @@ if ($form){
     }
 
 }
+
+//Area de suscripción 
+const formSus = document.getElementById('formSuscripcion');
+formSus.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = document.getElementById('emailSus').value;
+    window.location.href = `mailto:ceduelvalleant@gmail.com?subject=Suscripcion&body=Deseo suscribirme con el correo: ${email}`;
+});
+
+
+//Buscador principal (barra de menú)
+const buscarBtn = document.getElementById('buscarBtn');
+const inputBusquedaHeader = document.querySelector('.contenedor-busqueda input');
+
+buscarBtn.addEventListener('click', () => {
+    const termino = inputBusquedaHeader.value.toLowerCase();
+    //Filtra productos por cualquier coincidencia
+    productosFiltrados = productosDB.filter(p => 
+        p.nombre.toLowerCase().includes(termino) || 
+        p.categoria.toLowerCase().includes(termino)
+    );
+    renderizarProductos(1); //Renderiza los resultados encontrados
+});
