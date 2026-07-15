@@ -36,9 +36,20 @@
                     <li><a href="#marcas">Marcas Gold</a></li>
                     <li><a href="#productos">Productos</a></li>
                     <li><a href="#contacto">Esential Everyday</a></li>
-                    <li>
-                        <a href=""><i class='fas fa-shopping-cart'></i></a>
+                        
+                    <!-- Modificacion del carrito-->
+                    <li style="position: relative;">
+                        <a href="#" id="iconoCarrito"><i class='fas fa-shopping-cart'></i></a>
+                        <!-- Modal del carrito -->
+                        <div id="modalCarrito" class="modal-carrito">
+                            <h4>Tu Carrito</h4>
+                            <div id="lista-carrito"></div>
+                            <p><strong>Total: Q.<span id="total-carrito">0</span></strong></p>
+                            <button onclick="window.location.href='carrito.html'">Pagar</button>
+                        </div>
                     </li>
+
+                  
                 </ul>
 
                 <!-- Barra de busqueda -->
@@ -173,11 +184,14 @@
             <div class="columna">
                 <h3>NOSOTROS</h3>
                 <ul>
-                    <li><a href="#">Blog</a></li>
+                    <!-- 
+                        target="_blank": Abre el enlace en una pestaña nueva.
+                        rel="noopener noreferrer": Mejora seguridad y rendimiento. 
+                    -->
+                    <li><a href="pages/marca.html" target="_blank" rel="noopener noreferrer">Blog</a></li>
                     <li>Zonas De Cobertura</li>
-                    <li>Conócenos</li>
+                    <li><a href="pages/marca.html" target="_blank" rel="noopener noreferrer">Conócenos</a></li>
                     <li>Amando Guate</li>
-                    <li>Contáctanos</li>
                 </ul>
             </div>
 
@@ -185,15 +199,15 @@
                 <h3>ATENCIÓN AL CLIENTE</h3>
                 <ul>
                     <li>Horario</li>
-                    <li>Preguntas Frecuentes</li>
+                    <li><a href="pages/marca.html" target="_blank" rel="noopener noreferrer">Preguntas Frecuentes</a></li>
                 </ul>
             </div>
 
             <div class="columna">
                 <h3>ENLACES</h3>
                 <ul>
-                    <li>Términos Y Condiciones</li>
-                    <li>Políticas De Privacidad</li>
+                    <li><a href="pages/marca.html" target="_blank" rel="noopener noreferrer">Términos Y Condiciones</a></li>
+                    <li><a href="pages/marca.html" target="_blank" rel="noopener noreferrer">Políticas De Privacidad</a></li>
                 </ul>
             </div>
 
@@ -201,22 +215,34 @@
 
                 <h3>CONTACTO</h3>
                 <div class="contenedor-sociales">
-                    <a href="#" class="icono-social"> <i class="fa-brands fa-whatsapp"></i> </a>
-                    <a href="#" class="icono-social"> <i class="fa-regular fa-envelope"></i> </a>
+                    <a href="https://www.whatsapp.com" class="icono-social"> <i class="fa-brands fa-whatsapp"></i> </a>
+                    <a id="correo" class="icono-social"> <i class="fa-regular fa-envelope"></i> </a>
                 </div>
 
                 <p>2376-7474</p>
-                <p>servicioalcliente@supermercadoslatorre.com</p>
+                <p><a href="https://www.gmail.com">servicioalcliente@supermercadoslatorre.com</a></p>
                 
                 <p>Síguenos en nuestras social</p>
                 <div class="contenedor-sociales">
-                    <a href="#" class="icono-social"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#" class="icono-social"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="#" class="icono-social"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com" class="icono-social"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com" class="icono-social"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com" class="icono-social"><i class="fa-brands fa-linkedin-in"></i></a>
                 </div>
             </div>
 
         </div>
+
+            <div class="derechos-autor">
+                <p>&copy; 2026 La Torre. Todos los derechos reservados.</p>
+                <p>
+                    Contenido bajo licencia 
+                    <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/nc.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+                    <img src="https://mirrors.creativecommons.org/presskit/icons/sa.svg" alt="" style="max-width: 1em;max-height:1em;margin-left: .2em;">
+                </p>
+            </div>
     </footer>
 
 

@@ -181,12 +181,18 @@ if (contenedorProductos){
             contenedorProductos.innerHTML += `
                 <div class="tarjeta">
                     <h3>${p.nombre}</h3>
-                    <img src=${p.img}>
+                    <img src="${p.img}">
                     <p>Q. ${p.precio}</p>
                     <div class="botones-accion">
-                        <button class="btn-accion"><i class='fas fa-cart-plus'></i></button>
+                        <!-- Solo agrega, no abre el modal -->
+                        <button class="btn-accion" onclick="agregarAlCarrito(${p.id}, false)">
+                            <i class='fas fa-cart-plus'></i>
+                        </button>
                         <button class="btn-accion"><i class='far fa-heart'></i></button>
-                        <button class="btn-comprar">Comprar</button>
+                        <!-- Agrega Y abre el modal -->
+                        <button class="btn-comprar" onclick="agregarAlCarrito(${p.id}, true)">
+                            Comprar
+                        </button>
                     </div>
                 </div>
             `;
@@ -226,7 +232,7 @@ if (contenedorProductos){
 const modal = document.getElementById("modalContacto");
 const btnCerrar = document.querySelector(".cerrar-modal");
 
-const iconosContacto = document.querySelectorAll(".icono-social"); 
+const iconosContacto = document.querySelectorAll("#correo"); 
 
 iconosContacto.forEach(icono => {
     icono.addEventListener("click", (e) => {
@@ -280,3 +286,60 @@ buscarBtn.addEventListener('click', () => {
     );
     renderizarProductos(1); //Renderiza los resultados encontrados
 });
+
+
+//Visualización del carrito
+const iconoCarrito = document.getElementById('iconoCarrito');
+const modalCarrito = document.getElementById('modalCarrito');
+
+// Abrir/Cerrar al hacer clic en el icono
+iconoCarrito.addEventListener('click', (e) => {
+    e.preventDefault();
+    modalCarrito.style.display = modalCarrito.style.display === 'block' ? 'none' : 'block';
+    actualizarVistaCarrito();
+});
+
+function actualizarVistaCarrito() {
+    const lista = document.getElementById('lista-carrito');
+    const totalSpan = document.getElementById('total-carrito');
+    lista.innerHTML = "";
+    
+    if (carrito.length === 0) {
+        lista.innerHTML = "<p>Carrito vacío</p>";
+        totalSpan.innerText = "0";
+    } else {
+        let total = 0;
+        carrito.forEach(item => {
+            total += (item.precio * item.cantidad);
+            lista.innerHTML += `<p>${item.nombre} x${item.cantidad} - Q.${item.precio * item.cantidad}</p>`;
+        });
+        totalSpan.innerText = total;
+    }
+}
+
+//Agregar al carrito 
+let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+
+function agregarAlCarrito(id) {
+    const producto = productosDB.find(p => p.id === id);
+    if (!producto) return; // Validación de seguridad
+
+    const itemExistente = carrito.find(item => item.id === id);
+
+    if (itemExistente) {
+        itemExistente.cantidad++;
+    } else {
+        //Convierte el precio a número para las sumas
+        carrito.push({ ...producto, cantidad: 1, precio: parseFloat(producto.precio) });
+    }
+    
+    // Guardar y actualizar el modal si está abierto
+    localStorage.setItem('carrito', JSON.stringify(carrito));
+    alert(`${producto.nombre} agregado al carrito`);
+    
+    // Si el modal está visible, actualizarlo automáticamente
+    if (typeof actualizarVistaCarrito === 'function') {
+        actualizarVistaCarrito();
+    }
+}
+
